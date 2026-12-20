@@ -542,6 +542,11 @@ static void unhurt(void) {
   if (second || (act_kind != A_CAST && act_kind != A_FAVOR)) { l_clear(); return; }
   l_add(1, "BUT NO ALLY WAS WOUNDED."); l_push(pen_of(who));
 }
+static void in_vain(const char *s) {        /* only the first gift says it came to nothing: the second may follow a success */
+  if (second) { l_clear(); return; }
+  l_add(1, s); l_push(pen_of(who));
+}
+static u8 raised;                    /* the card being played has already raised one */
 static void apply(u8 e, u8 n, u8 t, u8 actor, const char *title) {
   u8 o = who ^ 1, b = BASE(o), a = BASE(who), k, was[6];
   if (e == E_NONE) return;
@@ -551,12 +556,12 @@ static void apply(u8 e, u8 n, u8 t, u8 actor, const char *title) {
     if (t == NONE || !legal(e, who, t)) { effect_value(e, n, who, actor); t = best_t; }
     if (t == NONE) {
       if (e == E_HEAL) { unhurt(); return; }
-      l_add(1, "BUT FOUND NO TARGET."); l_push(pen_of(who)); return;
+      in_vain("BUT FOUND NO TARGET."); return;
     }
   }
   for (k = 0; k < 6; k++) { was[k] = un[b + k].card; was_hp[k] = un[b + k].hp; was_rose[k] = un[b + k].risen; }
-  if ((e == E_STR || e == E_HP || e == E_SHIELDALL) && !units_of(who)) { l_add(1, "BUT NO ALLY STOOD ON THE FIELD."); l_push(pen_of(who)); return; }
-  if ((e == E_ALL || e == E_MULTI || e == E_CULL || e == E_WEAKALL || e == E_STUNALL) && !units_of(o)) { l_add(1, "BUT NO FOE STOOD ON THE FIELD."); l_push(pen_of(who)); return; }
+  if ((e == E_STR || e == E_HP || e == E_SHIELDALL) && !units_of(who)) { in_vain("BUT NO ALLY STOOD ON THE FIELD."); return; }
+  if ((e == E_ALL || e == E_MULTI || e == E_CULL || e == E_WEAKALL || e == E_STUNALL) && !units_of(o)) { in_vain("BUT NO FOE STOOD ON THE FIELD."); return; }
   if (e == E_DMG || e == E_DRAIN) { l_add(0, " STRUCK "); l_add(0, card_short[was[t - b]]); l_add(0, "."); }
   switch (e) {
   case E_DMG: hurt(t, n, NONE); outcome(t, card_short[was[t - b]]); break;
@@ -643,10 +648,15 @@ static void apply(u8 e, u8 n, u8 t, u8 actor, const char *title) {
     break;
   case E_REVIVE: {
     u8 c, i;
-    if (!gn[who]) { l_add(1, "BUT NONE HAD FALLEN."); break; }
+    if (!gn[who]) { in_vain("BUT NONE HAD FALLEN."); return; }
     c = grave[who][--gn[who]];
     i = put_unit(who, c, card_str[c], card_hp_of(c));
-    if (i == NONE) { gn[who]++; l_add(1, "BUT THERE WAS NO ROOM."); break; }
+    if (i == NONE) {
+      gn[who]++;
+      if (!raised) { in_vain("BUT THERE WAS NO ROOM."); return; }
+      l_add(1, "THERE WAS NO ROOM FOR ANOTHER."); break;
+    }
+    raised = 1;
     l_add(1, card_short[c]); l_add(1, " ROSE AGAIN!");
   } break;
   case E_SKIP: skip[o] = 1; l_add(1, o == YOU ? "YOU WILL LOSE A TURN." : "STRATEGOS WILL LOSE A TURN."); break;
@@ -675,6 +685,7 @@ static void apply_card(u8 card, u8 t, u8 actor, i8 pw, const char *title) {
   if (n2 && (i8)n2 + pw > 0) n2 += pw;
   if (e[0] == E_SUMMON) n1 = e[1];
   if (e[2] == E_SUMMON) n2 = e[3];
+  raised = 0;
   apply(e[0], n1, t, actor, title);
   if (e[2] == E_SLAY) t = NONE;            /* two kills: the second picks its own */
   second = 1; apply(e[2], n2, t, actor, title); second = 0;
