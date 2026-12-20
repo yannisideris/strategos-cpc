@@ -319,7 +319,8 @@ static void big_text(u8 x, u8 y, const char *s, u8 pen) {   /* letters at twice 
     x += 8; s++;
   }
 }
-void title_menu(void) {
+void title_menu(void) {              /* the chosen word: white, in a frame */
+  ring(98, 166, 50, 19, watch ? PEN_BG : PEN_TXT); ring(162, 166, 58, 19, watch ? PEN_TXT : PEN_BG);
   text(X(108), 172, "PLAY", watch ? PEN_FOE : PEN_TXT); text(X(172), 172, "WATCH", watch ? PEN_TXT : PEN_FOE);
 }
 void title_draw(void) {

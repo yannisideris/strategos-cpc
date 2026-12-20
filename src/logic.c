@@ -693,7 +693,7 @@ static u8 r_kind[2], r_stop[2], r_wait, r_spin;
 static void start_roll(u8 k0, u8 k1) {
   r_kind[0] = k0; r_kind[1] = k1;
   r_stop[0] = !k0; r_stop[1] = !k1;
-  r_wait = autoplay ? 1 : 16 + rnd(6); r_spin = 0;
+  r_wait = autoplay ? 1 : (watch ? 60 : 16) + rnd(6);       /* watching: time to see who meets whom */ r_spin = 0;
   cur_dk[0] = k0; cur_dk[1] = k1;
   phase = P_ROLL;
 }
@@ -1548,12 +1548,13 @@ void logic_frame(void) {
       nq_h = (nq_h + 1) & (NQ - 1); nq_n--;
       timer = autoplay ? 1 : 34 + (u8)strlen(view.line[0]) + (u8)strlen(view.line[1]);    /* long news stays longer */
       hold = view.dk[0] | view.dk[1] ? 34 : 12;       /* what the dice decided is always readable */
-      if ((nq_pen[h] == PEN_FOE || watch) && !autoplay) { timer += 18; hold = 48; }      /* his moves come unasked: more time */
+      if (watch) timer += 70;              /* a spectator follows both sides; a key still hurries it */
+      else if (nq_pen[h] == PEN_FOE && !autoplay) { timer += 18; hold = 48; }      /* his moves come unasked: more time */
       if (over && !nq_n && !autoplay) { view.big = over; view.dk[0] = view.dk[1] = 0; sfx(over == 2 ? SF_LOSE : SF_WIN); }
       beat = 0;
       break;
     }
-    if (!beat && !autoplay && after != P_OVER) { beat = 1; timer = 22; break; }   /* a moment to take in what happened */
+    if (!beat && !autoplay && after != P_OVER) { beat = 1; timer = !watch ? 22 : after == P_BEGIN ? 60 : 30; break; }   /* a moment to take in what happened */
     beat = 0;
     view.dk[0] = view.dk[1] = 0;
     phase = after;
@@ -1617,7 +1618,7 @@ void logic_frame(void) {
     }
     if (r_wait) r_wait--;
     else if (!r_stop[who]) { r_stop[who] = 1; sfx(SF_MOVE); r_wait = autoplay ? 0 : 5; }   /* the striker's die settles */
-    else if (!r_stop[who ^ 1]) { r_stop[who ^ 1] = 1; sfx(SF_MOVE); r_wait = autoplay ? 0 : 14; }
+    else if (!r_stop[who ^ 1]) { r_stop[who ^ 1] = 1; sfx(SF_MOVE); r_wait = autoplay ? 0 : watch ? 45 : 14; }
     else resolve();                       /* both settled, and a moment to see them */
   } break;
   case P_OVER:
@@ -1626,7 +1627,7 @@ void logic_frame(void) {
   case P_DEAL:                          /* the hands are turned over one card at a time */
     deal_t++;
     if ((deal_t & 7) == 0 && deal_t <= 40) sfx(SF_PLACE);
-    if (deal_t == 90) { opening(); break; }       /* watching: a moment to see the hands, and no question */
+    if (deal_t == 150) { opening(); break; }       /* watching: a moment to see the hands, and no question */
     if (deal_t == 50 && !watch) {
       phase = P_KEEP; cur_r = 4; cur_c = 0;
       set_line(0, "SPACE KEEPS IT", PEN_YOU); set_line(1, "ESC DRAWS A NEW HAND", PEN_TXT);
