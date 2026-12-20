@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategos — Amstrad CPC 6128</title>
+<meta name="description" content="A card duel for the Amstrad CPC 6128. Plays in the browser.">
+<meta property="og:title" content="Strategos CPC">
+<meta property="og:description" content="A duel of heroes, beasts and gods on the Amstrad CPC 6128. Plays in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yannisideris.github.io/strategos-cpc/">
+<meta property="og:image" content="https://yannisideris.github.io/strategos-cpc/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg: #101414; --panel: #1b2222; --ink: #b9c6c4; --dim: #6f7d7b; --mint: #80ff00; --cyan: #ff8000; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 14px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  body { display: flex; flex-direction: column; align-items: center; padding: 18px 12px 28px; gap: 14px; }
+  h1 { margin: 0; font-size: 15px; letter-spacing: .25em; font-weight: 600; color: var(--mint); }
+  h1 span { color: var(--dim); letter-spacing: .1em; font-weight: 400; }
+  .monitor { position: relative; width: min(96vw, calc((100vh - 170px) * 1.4118), 1152px);
+    aspect-ratio: 768 / 544; background: #000; border-radius: 14px; padding: 2.2%;
+    box-shadow: 0 0 0 2px #2a3333, 0 18px 50px rgba(0,0,0,.6) inset, 0 10px 40px rgba(0,0,0,.5); }
+  .monitor.green { box-shadow: 0 0 0 2px #2a3333, 0 0 60px rgba(60,255,120,.08), 0 10px 40px rgba(0,0,0,.5); }
+  canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; border-radius: 6px; outline: none; }
+  .green canvas { filter: blur(.35px) brightness(1.08); }
+  .overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7%;
+    background: rgba(0,0,0,.25); color: var(--mint); font-size: 15px; letter-spacing: .15em; cursor: pointer; border-radius: 14px; }
+  .overlay[hidden] { display: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  button, a.btn { background: var(--panel); color: var(--ink); border: 1px solid #2f3a3a; border-radius: 6px;
+    padding: 6px 12px; font: inherit; cursor: pointer; text-decoration: none; }
+  button:hover, a.btn:hover { border-color: var(--cyan); color: #fff; }
+  button[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
+  .pad { display: none; gap: 8px; justify-content: center; align-items: center; width: 100%; max-width: 460px; touch-action: none; }
+  .pad button { flex: 1; min-height: 52px; padding: 0; font-size: 16px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .pad .go { flex: 2; }
+  @media (pointer: coarse) { .pad { display: flex; } }
+  .keys { max-width: 760px; color: var(--dim); text-align: center; font-size: 12.5px; }
+  .keys b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>STRATEGOS <span>· AMSTRAD CPC 6128</span></h1>
+<div class="monitor" id="mon">
+  <canvas id="scr" width="768" height="544" tabindex="0" aria-label="Strategos game screen"></canvas>
+  <div class="overlay" id="ov">CLICK TO PLAY</div>
+</div>
+<div class="bar">
+  <button id="bMon" aria-pressed="false">Green screen</button>
+  <button id="bSnd" aria-pressed="true">Sound on</button>
+  <button id="bRst">Reset</button>
+  <!--DSK--><a class="btn" id="bDsk" download="STRATEGO.DSK">Download .DSK</a><!--/DSK-->
+</div>
+<div class="pad" id="pad">
+  <button data-k="left" aria-label="Left">&#9664;</button><button data-k="up" aria-label="Up">&#9650;</button>
+  <button data-k="down" aria-label="Down">&#9660;</button><button data-k="right" aria-label="Right">&#9654;</button>
+  <button data-k="esc">BACK</button><button data-k="space" class="go">ACT</button>
+</div>
+<div class="keys">
+  <b>Arrows</b> / <b>QAOP</b> / joystick choose · <b>Space</b> act · <b>Esc</b> back · <b>S</b> sound<br>
+  On a real 6128 or an emulator: insert STRATEGO.DSK and type <b>RUN"STRATEGO"</b>
+</div>
+<script>/*Z80*/</script>
+<script>/*CPC*/</script>
+<script>
+'use strict';
+const BIN = /*BIN*/;
+const DSK = "/*DSK*/";
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+let m;
+function boot() {
+  m = CPC();
+  const put = (k, block) => { if (BIN[k]) m.ram.set(b64(BIN[k]), block * 0x4000); };
+  put('S7', 7); put('S4', 4); put('S5', 5); put('S6', 6);
+  put('S0', 1);                       // where the BASIC loader leaves it: &4000 in base RAM
+  // The page pauses on the same title frame every time. Seed the CPC before it runs,
+  // so pressing Space immediately also gives a fresh deal on load and Reset.
+  const seed = window.crypto?.getRandomValues?.(new Uint16Array(1))[0] || 1 + Math.floor(Math.random() * 65535);
+  const offset = 7 * 0x4000 + /*SEED_OFFSET*/;
+  m.ram[offset] = seed & 255;
+  m.ram[offset + 1] = seed >> 8;
+  m.cpu.pc = 0x4000; m.cpu.sp = 0xBFF0;
+}
+boot();
+
+// ---- screen
+const cv = document.getElementById('scr'), cx = cv.getContext('2d');
+const W = m.W, H = m.H;
+const img = cx.createImageData(W, H * 2), line = new Uint8ClampedArray(W * H * 4);
+let monitor = store.get('strategos.monitor') || 'colour';
+// Scanlines only where every one lands on whole screen pixels: at other sizes they would band the solid cards.
+let dim = 1;
+function fit() {
+  const k = cv.clientHeight * devicePixelRatio / (H * 2);
+  dim = k >= .99 && Math.abs(k - Math.round(k)) < .01 ? .78 : 1;
+  cv.style.imageRendering = k < 1 ? 'auto' : 'pixelated';       // smaller than life: blend, so no pixel of a letter drops out
+}
+addEventListener('resize', () => { fit(); draw(); });
+fit();
+function draw() {
+  m.toRGBA(line, monitor);
+  const d = img.data, row = W * 4;
+  for (let y = 0; y < H; y++) {
+    const s = y * row, a = y * 2 * row, b = a + row;
+    d.set(line.subarray(s, s + row), a);
+    for (let i = 0; i < row; i += 4) {      // second line of each pair a little darker: soft scanlines
+      d[b + i] = line[s + i] * dim; d[b + i + 1] = line[s + i + 1] * dim; d[b + i + 2] = line[s + i + 2] * dim; d[b + i + 3] = 255;
+    }
+  }
+  cx.putImageData(img, 0, 0);
+}
+
+// ---- sound
+const T_FRAME = 79872;
+let ac = null, ay = null, node = null, soundOn = store.get('strategos.sound') !== 'off';
+const ring = new Float32Array(16384); let rw = 0, rr = 0;
+function startAudio() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC(); ay = AY(ac.sampleRate);
+  node = ac.createScriptProcessor(1024, 0, 1);
+  node.onaudioprocess = e => {
+    const out = e.outputBuffer.getChannelData(0);
+    for (let i = 0; i < out.length; i++) {
+      if (rr !== rw) { out[i] = Math.tanh(ring[rr] * 2.6); rr = (rr + 1) & 16383; } else out[i] = 0;
+    }
+  };
+  node.connect(ac.destination);
+}
+function audioFrame() {
+  if (!ay) return;
+  const n = Math.round(ac.sampleRate / 50.08), w = m.psgWrites; let wi = 0;
+  const backlog = (rw - rr) & 16383;
+  if (backlog > ac.sampleRate * 0.12) { for (const x of w) ay.write(x[1], x[2]); return; }   // too far ahead: keep regs only
+  for (let i = 0; i < n; i++) {
+    const t = i * T_FRAME / n;
+    while (wi < w.length && w[wi][0] <= t) { ay.write(w[wi][1], w[wi][2]); wi++; }
+    ring[rw] = soundOn ? ay.sample() * 0.9 : (ay.sample(), 0); rw = (rw + 1) & 16383;
+  }
+  while (wi < w.length) { ay.write(w[wi][1], w[wi][2]); wi++; }
+}
+
+// ---- keyboard: PC key -> CPC key name
+const MAP = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Space: 'space',
+  Enter: 'return', NumpadEnter: 'enter', Escape: 'esc', Tab: 'tab', Backspace: 'del', Delete: 'clr',
+  ShiftLeft: 'shift', ShiftRight: 'shift', ControlLeft: 'ctrl', ControlRight: 'ctrl', CapsLock: 'caps',
+  Comma: ',', Period: '.', Slash: '/', Semicolon: ';', Minus: '-', BracketLeft: '[', BracketRight: ']' };
+for (let c = 65; c <= 90; c++) MAP['Key' + String.fromCharCode(c)] = String.fromCharCode(c + 32);
+for (let d = 0; d <= 9; d++) { MAP['Digit' + d] = String(d); MAP['Numpad' + d] = 'f' + d; }
+// A key stays down for at least 3 frames, so a quick tap is never shorter than one keyboard scan.
+const held = new Map(), letGo = new Set();
+addEventListener('keydown', e => {
+  const k = MAP[e.code]; if (!k || e.ctrlKey && e.code !== 'ControlLeft' && e.code !== 'ControlRight' || e.metaKey || e.altKey) return;
+  e.preventDefault(); begin();
+  if (!e.repeat) held.set(k, m.frames);
+  letGo.delete(k); m.pressKey(k, true);
+});
+addEventListener('keyup', e => {
+  const k = MAP[e.code]; if (!k) return;
+  e.preventDefault(); letGo.add(k); releaseDue();
+});
+function releaseDue() {
+  for (const k of letGo) if (m.frames - (held.get(k) ?? -9) >= 3) { letGo.delete(k); held.delete(k); m.pressKey(k, false); }
+}
+for (const b of document.querySelectorAll('#pad button')) {       // touch: the same keys, under the thumbs
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); begin(); held.set(k, m.frames); letGo.delete(k); m.pressKey(k, true); });
+  for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, () => { if (held.has(k)) { letGo.add(k); releaseDue(); } });
+}
+addEventListener('blur', () => { held.clear(); letGo.clear(); m.releaseAll(); });
+
+// ---- main loop at 50 Hz
+let running = false, last = 0, acc = 0;
+const ov = document.getElementById('ov');
+function begin() { if (!running) { running = true; ov.hidden = true; last = performance.now(); acc = 0; } startAudio(); cv.focus(); }
+ov.addEventListener('click', begin);
+cv.addEventListener('click', begin);
+function loop(now) {
+  if (running && !document.hidden) {
+    acc += Math.min(now - last, 100);
+    let n = 0;
+    while (acc >= 19.968 && n < 4) { m.runFrame(); releaseDue(); audioFrame(); acc -= 19.968; n++; }
+    if (n) draw();
+  }
+  last = now;
+  requestAnimationFrame(loop);
+}
+// show the first frames straight away, then wait for a click (browsers need one before sound)
+for (let i = 0; i < 40; i++) m.runFrame();
+draw();
+requestAnimationFrame(loop);
+
+// ---- buttons
+const mon = document.getElementById('mon'), bMon = document.getElementById('bMon'), bSnd = document.getElementById('bSnd');
+function setMonitor(v) {
+  monitor = v; store.set('strategos.monitor', v);
+  mon.classList.toggle('green', v === 'green');
+  bMon.setAttribute('aria-pressed', v === 'green'); bMon.textContent = v === 'green' ? 'Green screen' : 'Colour monitor';
+  draw();
+}
+function setSound(v) {
+  soundOn = v; store.set('strategos.sound', v ? 'on' : 'off');
+  bSnd.setAttribute('aria-pressed', v); bSnd.textContent = v ? 'Sound on' : 'Sound off';
+}
+bMon.onclick = () => { setMonitor(monitor === 'green' ? 'colour' : 'green'); cv.focus(); };
+bSnd.onclick = () => { setSound(!soundOn); cv.focus(); };
+document.getElementById('bRst').onclick = () => { boot(); held.clear(); letGo.clear(); begin(); };
+const bDsk = document.getElementById('bDsk');
+if (bDsk) bDsk.href = 'data:application/octet-stream;base64,' + DSK;
+setMonitor(monitor); setSound(soundOn);
+</script>
+</body>
+</html>

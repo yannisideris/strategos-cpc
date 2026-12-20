@@ -1,0 +1,235 @@
+id,group,band,name,short,str,hp,uses,traits,e1,n1,e2,n2,folk,ability
+0,Hero,6-10,PERICLES THE RHETOR,PERICLES,3,4,0,L,,0,,0,GREEK,"Inspires troops, increasing their morale. All friendly units gain +1 strength for the next round."
+1,Hero,6-10,"THEMIS, THE WISE",THEMIS,3,5,0,,weak,2,,0,GREEK,"Provides strategic advice, reducing the opponent’s tactical advantage. Reduces the strength of one enemy unit by 2 for this round."
+2,Hero,6-10,DARIUS THE GREAT,DARIUS,4,6,0,,extra,0,,0,PERSIAN,Improves resource management and logistics. Choose one: gain an extra move this round or bolster a unit’s defense by 3 for this round.
+3,Hero,6-10,BHARATA,BHARATA,4,5,0,,shieldall,2,,0,INDIAN,Boosts the defense of nearby allies. All friendly units within range gain +2 defense for the next round.
+4,Hero,6-10,HERA'S PRIESTESS,PRIESTESS,3,4,0,,heal,3,,0,GREEK,Heals a small amount of health for friendly units. Restores 3 HP to a friendly unit.
+5,Hero,6-10,CASSANDRA OF TROY,CASSANDRA,4,4,0,,stun,1,,0,GREEK,"Sows Discord: Confuses one enemy unit, causing it to lose its action this round."
+6,Hero,6-10,CALCHAS THE SEER,CALCHAS,3,5,0,,str,1,,0,GREEK,Enhances your forces. All friendly units gain +1 to all rolls for the next round.
+7,Hero,6-10,QUEEN TOMYRIS,TOMYRIS,4,6,0,C,str,1,,0,STEPPE,"Leads with ferocity, granting bonus damage to allied units. All friendly units within range deal +2 damage in the next round."
+8,Hero,6-10,BOUDICA,BOUDICA,4,6,0,L,,0,,0,TRIBES,Inspires nearby troops to resist enemy attacks. All friendly units within range gain immunity to negative effects for this round.
+9,Hero,6-10,DEMARATUS THE EXILE,DEMARATUS,3,5,0,,extra,0,,0,GREEK,Offers strategic insight and diplomacy. Gain an additional action this round.
+10,Hero,11-15,LEONIDAS OF SPARTA,LEONIDAS,5,7,0,G,shieldall,3,,0,GREEK,Increases the defense of adjacent units. Adjacent units gain +3 defense this round.
+11,Hero,11-15,HERCULES THE STRONG,HERCULES,6,8,0,2,,0,,0,GREEK,Deals double damage in melee combat. Hercules can attack twice this round.
+12,Hero,11-15,XERXES I,XERXES,6,7,0,L,,0,,0,PERSIAN,Enhances the power of Persian units. All Persian units gain +2 strength and +2 defense for the next round.
+13,Hero,11-15,ARJUNA,ARJUNA,5,8,0,R,,0,,0,INDIAN,Precision strikes with increased damage. Arjuna’s attacks ignore enemy defense this round.
+14,Hero,11-15,ARTEMIS THE HUNTRESS,ARTEMIS,5,7,0,R,,0,,0,GREEK,Increases range and accuracy of archers. All friendly archers gain +2 strength and +1 range for the next round.
+15,Hero,11-15,JASON OF IOLCUS,JASON,5,8,0,C,,0,,0,GREEK,"Gains bonuses when in possession of the Golden Fleece. If Jason holds the Golden Fleece, all his stats increase by +2."
+16,Hero,11-15,BHISHMA,BHISHMA,6,7,0,AX,,0,,0,INDIAN,Immune to mortal wounds until defeated in a final battle. Bhishma reduces the effectiveness of all attacks against him by half until the final battle.
+17,Hero,11-15,QUEEN ZENOBIA,ZENOBIA,5,7,0,,shieldall,2,,0,LEVANT,"Defends her lands with strategic genius, granting defensive bonuses. All friendly units within range gain +2 defense permanently."
+18,Hero,11-15,SPARTACUS,SPARTACUS,6,7,0,,all,1,,0,TRIBES,"Leads slave revolts, causing disorder among enemy ranks. All enemy units lose 1 HP and cannot act this round."
+19,Hero,11-15,ANTIOCHUS THE GREAT,ANTIOCHUS,5,8,0,,extra,0,,0,GREEK,"Expands influence, increasing strategic control. Gain an extra move this round, or prevent one enemy unit from moving or attacking."
+20,Hero,16-18,ALEXANDER THE GREAT,ALEXANDER,8,9,0,KL,,0,,0,GREEK,"Gains bonus strength from conquered territories. Alexander gains +1 strength for each enemy unit defeated during the game, up to a maximum of +3."
+21,Hero,16-18,ACHILLES,ACHILLES,7,10,0,AC,,0,,0,GREEK,Immune to critical damage. Achilles reduces all incoming damage by half this round.
+22,Hero,16-18,CYRUS THE GREAT,CYRUS,7,8,0,,convert,0,,0,PERSIAN,"Expands influence. Choose one: take control of one neutral or weak enemy unit, or permanently increase the strength of all friendly units by +1."
+23,Hero,16-18,RAMA,RAMA,8,9,0,L,,0,,0,INDIAN,Grants enhanced combat abilities. All friendly units gain +1 to all rolls for the rest of the game.
+24,Hero,16-18,"THESEUS, SLAYER OF THE MINOTAUR",THESEUS,10,12,0,B,,0,,0,GREEK,Can defeat any mythical beast. Theseus deals +2 damage to mythological beasts.
+25,Hero,16-18,HANNIBAL OF CARTHAGE,HANNIBAL,8,9,0,C,,0,,0,CARTHAGE,Gains bonuses when using strategic terrain advantages. Hannibal gains +3 strength and +3 defense when fighting on favorable terrain.
+26,Hero,16-18,CLEOPATRA,CLEOPATRA,7,8,0,,convert,0,,0,EGYPTIAN,"Diplomatic prowess, able to turn enemy units to allies. Cleopatra can convert one enemy unit to your side each game."
+27,Hero,16-18,PYRRHUS OF EPIRUS,PYRRHUS,7,8,0,K,,0,,0,GREEK,"Gains strength after every battle, but at great cost. After Pyrrhus wins a battle, he gains +2 strength but loses 1 HP. (Max strength gain: +6)"
+28,Hero,16-18,PORUS OF PUNJAB,PORUS,8,9,0,T,,0,,0,INDIAN,Gains strength when commanding war elephants. All friendly elephant units gain +3 strength and +3 defense.
+29,Hero,16-18,SCIPIO AFRICANUS,SCIPIO,8,9,0,,weakall,1,,0,ROMAN,"Master strategist, gains bonuses in battles against superior forces. Scipio gains +3 to all rolls when outnumbered."
+30,Hero,19-20,"THESEUS, SLAYER OF THE MINOTAUR",THESEUS,10,12,0,BA,,0,,0,GREEK,Can defeat any mythical beast. Theseus deals +2 damage to mythological beasts.
+31,Hero,19-20,PERSEUS WITH MEDUSA'S HEAD,PERSEUS,9,11,0,F,stun,2,,0,GREEK,"Turns enemies to stone for one turn. Perseus can immobilize one enemy unit for this round, causing it to lose its action."
+32,Hero,19-20,SPHINX,SPHINX,10,11,0,F,weak,3,,0,EGYPTIAN,Offers riddles that confuse and weaken opponents. The Sphinx causes one enemy unit to lose 2 strength and its next action.
+33,Hero,19-20,APHRODITE,APHRODITE,9,12,0,,skip,0,,0,GREEK,"Charms and manipulates opponents, causing them to lose their turn this round."
+34,Hero,19-20,HADES,HADES,10,12,0,,revive,0,,0,GREEK,Commands the underworld forces and raises fallen units. Hades can revive one fallen friendly unit with full HP.
+35,Hero,19-20,KARNA,KARNA,10,12,0,AR,,0,,0,INDIAN,Resistant to all but divine weapons. Karna takes half damage from non-divine attacks.
+36,Hero,19-20,THOR,THOR,10,12,0,T,dmg,3,,0,NORSE,"Wields Mjölnir, dealing devastating damage to enemies. Thor’s attack deals +3 damage this round."
+37,Hero,19-20,GILGAMESH,GILGAMESH,9,11,0,KA,,0,,0,MESOPOTAMIA,"Gains strength from ancient relics. Gilgamesh permanently gains +1 strength each time a unit or building is destroyed, up to a maximum of +3."
+38,Hero,19-20,ISKANDER,ISKANDER,10,12,0,,summon,7,,0,PERSIAN,Commands a vast mythical army. Iskander can summon one additional unit (of strength 6 or lower) to the battlefield.
+39,Hero,19-20,KRISHNA,KRISHNA,9,12,0,,healall,4,,0,INDIAN,"Divine intervention, altering the flow of battle. Krishna can change one major event per game, such as nullifying an enemy’s action or reversing an event from the current round."
+40,Military Unit,6-10,HOPLITE SQUAD,HOPLITES,4,6,0,G,,0,,0,GREEK,Basic infantry with standard defense.
+41,Military Unit,6-10,ARCHERS,ARCHERS,3,5,0,R,,0,,0,,"Long-range attack, but weak in close combat."
+42,Military Unit,6-10,PERSIAN INFANTRY,INFANTRY,4,5,0,,,0,,0,PERSIAN,Basic combat unit with standard attack.
+43,Military Unit,6-10,ELEPHANT ARCHERS,ELEPHANTS,5,6,0,R,,0,,0,INDIAN,Fires arrows from atop war elephants.
+44,Military Unit,6-10,INDIAN LIGHT CAVALRY,LIGHT CAV,5,5,0,C,,0,,0,INDIAN,Fast-moving unit with light armor.
+45,Military Unit,6-10,CRETAN ARCHERS,CRETANS,4,5,0,R,,0,,0,GREEK,Accurate archers with increased range.
+46,Military Unit,6-10,BACTRIAN HORSEMEN,BACTRIANS,4,5,0,C,,0,,0,PERSIAN,Skilled in hit-and-run tactics.
+47,Military Unit,6-10,THRACIAN PELTASTS,PELTASTS,3,5,0,C,,0,,0,TRIBES,"Quick skirmishers with javelins. Thracian Peltasts are not long-range units like archers or slingers but excel in close-range combat. After attacking, they retreat to a rear position, requiring the enemy to make an extra move to approach them."
+48,Military Unit,6-10,PERSIAN SLINGERS,SLINGERS,3,5,0,R,,0,,0,PERSIAN,Effective against lightly armored units.
+49,Military Unit,11-15,PHALANX FORMATION,PHALANX,6,8,0,G,,0,,0,GREEK,Strong defense against frontal attacks.
+50,Military Unit,11-15,CAVALRY REGIMENT,CAVALRY,7,7,0,C,,0,,0,,High mobility and charge attack.
+51,Military Unit,11-15,PERSIAN IMMORTALS,IMMORTALS,7,8,0,A,,0,,0,PERSIAN,Elite guard with high endurance and strength.
+52,Military Unit,11-15,MACEDONIAN PIKE PHALANX,PIKEMEN,6,7,0,G,,0,,0,GREEK,Long pikes provide strong defense.
+53,Military Unit,11-15,WAR CHARIOTS,CHARIOTS,7,8,0,C,,0,,0,,Charges through enemy lines with high impact.
+54,Military Unit,11-15,NUMIDIAN CAVALRY,NUMIDIANS,7,7,0,F,,0,,0,CARTHAGE,Excellent at harassing and flanking maneuvers.
+55,Military Unit,11-15,ROMAN LEGIONARIES,LEGION,7,8,0,G,,0,,0,ROMAN,Versatile units with strong defense and offense.
+56,Military Unit,11-15,INDIAN WARBAND,WARBAND,6,7,0,,stun,1,,0,INDIAN,Guerrilla tactics that cause disruption.
+57,Military Unit,11-15,EGYPTIAN CHARIOTRY,CHARIOTRY,7,8,0,R,,0,,0,EGYPTIAN,Mobile archers that can outmaneuver most opponents.
+58,Military Unit,11-15,SCYTHIAN HORSE ARCHERS,HORSEBOWS,6,6,0,R,,0,,0,STEPPE,Highly mobile archers that can strike and retreat.
+59,Military Unit,16-18,CATAPHRACT KNIGHTS,KNIGHTS,8,9,0,CA,,0,,0,PERSIAN,Heavy armor with powerful charge.
+60,Military Unit,16-18,SIEGE ENGINE,SIEGE,8,6,0,S,,0,,0,,Destroys enemy buildings and fortifications.
+61,Military Unit,16-18,INDIAN WAR ELEPHANT,WAR ELEPH,8,9,0,T,,0,,0,INDIAN,Causes chaos and trampling effect on enemy units.
+62,Military Unit,16-18,SASSANIAN HEAVY CAVALRY,CLIBANARI,8,8,0,CA,,0,,0,PERSIAN,Powerful cavalry with strong offensive capabilities.
+63,Military Unit,16-18,SPARTAN HOPLITE PHALANX,SPARTANS,8,9,0,GA,,0,,0,GREEK,Exceptional defense and close combat abilities.
+64,Military Unit,16-18,ROMAN ONAGER,ONAGER,8,7,0,RS,,0,,0,ROMAN,Hurls large projectiles to breach enemy defenses.
+65,Military Unit,16-18,SELEUCID ELEPHANTS,SELEUCIDS,8,9,0,TC,,0,,0,GREEK,Tramples enemies and causes panic.
+66,Military Unit,16-18,CARTHAGINIAN SACRED BAND,HOLY BAND,8,9,0,G,,0,,0,CARTHAGE,Elite soldiers with unwavering discipline.
+67,Military Unit,16-18,GALATIAN MERCENARIES,GALATIANS,8,8,0,C,,0,,0,TRIBES,"Ferocious in battle, with no fear of death."
+68,Military Unit,16-18,PARTHIAN CATAPHRACTS,PARTHIANS,8,9,0,A,,0,,0,PERSIAN,"Heavily armored, effective against most enemy units."
+69,Military Unit,19-20,ELITE SPARTAN WARRIORS,ELITE,10,10,0,GA,,0,,0,GREEK,Unmatched combat prowess and discipline.
+70,Military Unit,19-20,WAR ELEPHANT,WAR ELEPH,9,12,0,TC,,0,,0,,"Tramples over enemy units, causing chaos."
+71,Military Unit,19-20,GOLEM,GOLEM,10,11,0,AG,,0,,0,,Stone giant with immense strength and resilience.
+72,Military Unit,19-20,CHARIOT OF THE SUN,SUN CHAR,10,12,0,CT,,0,,0,,Harnesses solar energy to deliver devastating attacks.
+73,Military Unit,19-20,PHOENIX,PHOENIX,9,11,0,FX,,0,,0,,"Revives after being defeated once, with a burst of power."
+74,Military Unit,19-20,GREEK FIRE,GREEKFIRE,10,12,0,R,all,2,,0,GREEK,Incendiary weapon that destroys everything in its path.
+75,Military Unit,19-20,ROYAL GUARD OF URARTU,URARTU,10,11,0,GA,,0,,0,MESOPOTAMIA,Protects with zeal and unyielding strength.
+76,Military Unit,19-20,ROMAN PRAETORIAN GUARD,PRAETORS,10,10,0,A,shieldall,2,,0,ROMAN,Elite bodyguards with superior combat skills.
+77,Military Unit,19-20,SCYTHIAN WAR WAGONS,WAGONS,9,12,0,GT,,0,,0,STEPPE,Mobile fortresses that can overwhelm enemies.
+78,Military Unit,19-20,AMAZON WARRIORS,AMAZONS,10,11,0,CF,,0,,0,STEPPE,"Fierce and agile, dominating the battlefield with speed and strength."
+79,Mythological Beast,6-10,CERBERUS' PUP,CERBERUS,4,5,0,P,,0,,0,GREEK,"Basic attack with limited defense. Can latch onto an enemy unit, reducing its defense by 1 for one round."
+80,Mythological Beast,6-10,CHIMERA'S OFFSPRING,CHIMERA,5,5,0,,multi,1,,0,GREEK,"Fire breath attack with low damage. Can target two units at once with its fire breath, dealing 2 damage to each."
+81,Mythological Beast,6-10,RAKSHASA,RAKSHASA,4,5,0,,stun,1,,0,INDIAN,"Creates illusions to confuse enemies, forcing one enemy unit to skip its turn."
+82,Mythological Beast,6-10,JINN,JINN,5,6,0,F,,0,,0,PERSIAN,Grants temporary bonuses or causes minor disruptions. Can also create a whirlwind that displaces one enemy unit on the battlefield.
+83,Mythological Beast,6-10,SPHINX CUB,SPHINXCUB,4,4,0,,weak,1,,0,EGYPTIAN,"Asks riddles that delay opponents, forcing them to reroll a successful attack."
+84,Mythological Beast,6-10,LESSER HYDRA,HYDRA,5,6,0,H,,0,,0,GREEK,"Regenerates health slowly, healing 1 HP each round. If attacked with fire, it loses this ability."
+85,Mythological Beast,6-10,BASILISK HATCHLING,BASILISK,4,4,0,P,weak,1,,0,GREEK,"Weakens enemies with its gaze, reducing their strength by 1 for one round."
+86,Mythological Beast,6-10,CYCLOPS BRUTE,CYCLOPS,5,6,0,,dmg,3,,0,GREEK,"Strong but slow, deals heavy damage in close combat. Can hurl a boulder, causing 3 damage to a distant enemy unit."
+87,Mythological Beast,6-10,SATYR BAND,SATYRS,4,5,0,,weakall,1,,0,GREEK,"Harasses and weakens enemy morale, reducing the strength of nearby enemy units by 1."
+88,Mythological Beast,6-10,MANTICORE CUB,MANTICUB,5,5,0,P,dmg,2,,0,PERSIAN,"Poisonous sting that causes lasting damage, dealing 2 damage initially and 1 damage at the end of the next round."
+89,Mythological Beast,11-15,MINOTAUR,MINOTAUR,6,7,0,C,,0,,0,GREEK,"Powerful melee attacks with a charging ability, dealing an extra 2 damage when charging an enemy."
+90,Mythological Beast,11-15,HARPY,HARPY,5,6,0,F,steal,1,,0,GREEK,Aerial attack with moderate damage. Can swoop down and steal a card from the enemy's hand once per game.
+91,Mythological Beast,11-15,MANTICORE,MANTICORE,6,7,0,P,weak,2,,0,PERSIAN,"Poisonous tail that weakens enemies, reducing their strength by 2 for one round."
+92,Mythological Beast,11-15,NAGA,NAGA,5,6,0,P,,0,,0,INDIAN,"Venomous bite with strategic advantages in battle, reducing enemy movement by half for one round."
+93,Mythological Beast,11-15,GHOUL,GHOUL,5,7,0,,drain,2,,0,PERSIAN,"Drains health from enemies to restore its own, dealing 2 damage and healing 2 HP."
+94,Mythological Beast,11-15,GORGON,GORGON,6,7,0,,stun,2,,0,GREEK,"Turns enemies to stone with its gaze, paralyzing one enemy unit for one round."
+95,Mythological Beast,11-15,ANUBIS'S HOUND,HOUND,6,8,0,,weak,2,,0,EGYPTIAN,"Haunts enemies, causing fear and reducing their effectiveness. Reduces enemy attack rolls by 2 for one round."
+96,Mythological Beast,11-15,SCYLLA,SCYLLA,5,7,0,,dmg,3,,0,GREEK,"Attacks from a hidden position, dealing 3 damage to an enemy unit and then retreating to avoid retaliation. (The enemy needs 2 rounds to uncover its position before they can attack)"
+97,Mythological Beast,11-15,KARKADANN,KARKADANN,6,7,0,C,,0,,0,PERSIAN,"Charges with a powerful horn attack, dealing 3 damage when charging."
+98,Mythological Beast,11-15,ETTIN,ETTIN,6,7,0,2,,0,,0,NORSE,"Dual-headed giant that strikes twice per attack, dealing 3 damage per strike."
+99,Mythological Beast,16-18,HYDRA,HYDRA,7,8,0,H2,,0,,0,GREEK,"Regenerates health each turn. If one head is cut off, it regrows two more, dealing 2 damage to all nearby enemy units."
+100,Mythological Beast,16-18,GRIFFIN,GRIFFIN,8,9,0,F,dmg,3,,0,GREEK,"Combines the strength of a lion and the speed of an eagle. Can perform a powerful dive attack, dealing 3 damage to an enemy unit."
+101,Mythological Beast,16-18,RAVANA'S DEMON ARMY,RAVANA,7,8,0,,summon,3,,0,INDIAN,"Overwhelms enemies with sheer numbers and power, forcing an enemy unit to retreat or suffer 3 damage. (Retreating means being removed from the battlefield and needing redeployment)"
+102,Mythological Beast,16-18,SIMURGH,SIMURGH,8,9,0,FM,,0,,0,PERSIAN,"Provides healing and support to friendly units, healing 2 HP to all adjacent friendly units each round."
+103,Mythological Beast,16-18,NEMEAN LION,LION,8,10,0,AG,,0,,0,GREEK,"Nearly invulnerable to physical attacks, reducing all incoming damage by 2."
+104,Mythological Beast,16-18,YETI,YETI,7,8,0,,dmg,2,stun,1,,"Cold-based attacks that slow and freeze enemies, reducing their movement speed by half and dealing 2 damage."
+105,Mythological Beast,16-18,BRAHMASTRA,ASTRA,8,9,0,,all,3,,0,INDIAN,"Divine weapon that causes significant destruction, dealing 4 damage to all enemy units within a targeted area."
+106,Mythological Beast,16-18,CHARYBDIS,CHARYBDIS,7,8,0,,weakall,1,,0,GREEK,"Creates whirlpools or tremors, reducing the strength of nearby enemy units by 2 for one round."
+107,Mythological Beast,16-18,AQRABUAMELU,AQRABUAM,7,9,0,P,dmg,3,,0,MESOPOTAMIA,"Scorpion-man hybrid that strikes with deadly precision, causing 3 damage and poisoning the enemy (1 additional damage per round for 2 rounds)."
+108,Mythological Beast,16-18,SLEIPNIR,SLEIPNIR,8,9,0,FC,,0,,0,NORSE,"Swift and agile, traversing the battlefield with ease. Can charge an enemy, dealing 3 damage and retreating immediately after."
+109,Mythological Beast,19-20,KRAKEN,KRAKEN,9,11,0,,multi,3,,0,NORSE,"Its massive tentacles can crush multiple enemy units at once, dealing 3 damage to up to three units."
+110,Mythological Beast,19-20,PHOENIX,PHOENIX,9,11,0,FX,,0,,0,EGYPTIAN,"Revives after being defeated once, with a burst of power. Upon revival, deals 3 damage to all nearby enemy units."
+111,Mythological Beast,19-20,INDRA'S THUNDERBOLT,THUNDER,10,12,0,,dmg,5,stun,1,INDIAN,"Strikes down with immense electrical power, causing 6 damage to a single enemy unit and stunning it for one round."
+112,Mythological Beast,19-20,GARUDA,GARUDA,9,11,0,F,dmg,4,,0,INDIAN,"Rapid strikes from the skies with devastating force, dealing 4 damage and forcing the enemy unit to skip its next turn."
+113,Mythological Beast,19-20,BEHEMOTH,BEHEMOTH,10,12,0,TA,,0,,0,,"Tremendous strength and resilience, capable of massive destruction. Deals 4 damage and reduces enemy defense by 1 permanently."
+114,Mythological Beast,19-20,FENRIR,FENRIR,10,12,0,KC,,0,,0,NORSE,"Devours enemies, gaining strength with each kill (+1 strength per kill, up to a maximum of +3). Can only be attacked once per round."
+115,Mythological Beast,19-20,TIAMAT,TIAMAT,10,12,0,,stunall,1,,0,MESOPOTAMIA,"Controls chaos, altering the battlefield to its advantage. Can reshuffle the positions of all enemy units once per game."
+116,Mythological Beast,19-20,ANCALAGON THE BLACK,ANCALAGON,10,12,0,F,multi,4,,0,,"Fire-breathing dragon that causes widespread destruction, dealing 4 damage to all units in a straight line."
+117,Mythological Beast,19-20,LEVIATHAN,LEVIATHAN,9,11,0,,all,2,weakall,1,,"Its massive body can cause the ground to quake, dealing 4 damage to all units within range and reducing their movement speed by half."
+118,Mythological Beast,19-20,JORMUNGANDR,MIDGARD,10,12,0,P,all,2,,0,NORSE,"Poisonous attacks that weaken and destroy entire armies, dealing 3 damage to all enemy units and reducing their strength by 1."
+119,Spellcaster,6-10,FLASH OF LIGHT CASTER,FLASH,2,4,3,,weakall,1,,0,,"Blinds enemy units, reducing their accuracy by 2 for the next round. It can also briefly disrupt one enemy spellcaster, preventing them from casting next round."
+120,Spellcaster,6-10,MINOR HEALING CASTER,HEALER,2,5,3,,heal,3,,0,,"Restores 3 HP to a friendly unit immediately. If used on a unit with full health, grants +1 HP as a buffer."
+121,Spellcaster,6-10,SANDSTORM CASTER,SANDSTORM,2,4,3,,weakall,1,,0,,Creates a sandstorm that reduces enemy accuracy by 2 and their movement for the next round.
+122,Spellcaster,6-10,MYSTIC FOG CASTER,FOG,3,4,2,,shieldall,1,,0,,"Summons a fog that conceals friendly units, making them untargetable for the rest of this round."
+123,Spellcaster,6-10,DREAMWEAVER CASTER,DREAMER,2,4,3,,stun,1,,0,,"Creates illusions that mislead opponents, forcing one enemy unit to skip its action this round."
+124,Spellcaster,6-10,GUST OF WIND CASTER,GUST,2,4,3,,weak,2,,0,,"Disrupts enemy formations, pushing back up to two units and causing them to lose their turn this round."
+125,Spellcaster,6-10,SERPENT'S CURSE CASTER,SERPENT,3,4,2,,venom,3,,0,,"Deals 2 damage to a target unit this round. If the target is not healed by the end of the round, it loses an additional 1 HP permanently."
+126,Spellcaster,6-10,SUMMON WOLVES CASTER,WOLFSAGE,2,4,2,,summon,0,,0,,"Summons a pack of wolves (Strength: 4, Hit Points: 4) that immediately attack an enemy unit and stay on the battlefield as a new unit under your control."
+127,Spellcaster,11-15,FIREBALL CASTER,FIREBALL,4,5,3,,dmg,4,,0,,Launches a fireball that deals 4 damage to an enemy unit or building immediately.
+128,Spellcaster,11-15,PROTECTIVE SHIELD CASTER,SHIELD,3,5,3,,shield,3,,0,,Creates a shield that reduces damage taken by a friendly unit by 3 for this round.
+129,Spellcaster,11-15,TEMPORAL DISTORTION CASTER,TEMPORAL,4,5,2,,stun,1,,0,,"Slows down time for the opponent, causing one enemy unit to lose its turn this round."
+130,Spellcaster,11-15,DIVINE LIGHT CASTER,LIGHT,4,5,2,,shield,5,,0,,"Provides temporary invincibility to a friendly unit for this round, negating all damage."
+131,Spellcaster,11-15,TORNADO CASTER,TORNADO,4,5,3,,dmg,3,,0,,Disrupts enemy formations and deals 3 damage to a unit. Can also move a unit to a different location on the battlefield.
+132,Spellcaster,11-15,SUMMON GOLEM CASTER,GOLEMCALL,4,5,1,,summon,1,,0,,"Summons a stone golem (Strength: 5, Hit Points: 8) that fights on your side for the remainder of the game."
+133,Spellcaster,11-15,CHAIN LIGHTNING CASTER,CHAIN LTN,4,5,2,,multi,2,,0,,"Bounces between up to three enemy units, causing 2 damage to each."
+134,Spellcaster,11-15,EARTHQUAKE CASTER,QUAKE,4,5,2,,all,2,,0,,Damages all enemy buildings and ground units for 3 damage each.
+135,Spellcaster,11-15,BLESSING OF THE GODS CASTER,BLESSING,4,5,1,,str,1,,0,,"Increases the effectiveness of all friendly units, granting them +1 strength permanently."
+136,Spellcaster,11-15,INFERNO CASTER,INFERNO,4,5,2,,multi,3,,0,,"Engulfs a large area in flames, dealing 3 damage to all units and buildings within the target area."
+137,Spellcaster,16-18,LIGHTNING STRIKE CASTER,LIGHTNING,5,6,2,,dmg,5,,0,,Deals 5 damage to an enemy unit or building immediately.
+138,Spellcaster,16-18,SUMMON ELEMENTAL CASTER,ELEMANCER,6,6,1,,summon,2,,0,,"Calls forth a powerful elemental (Strength: 6, Hit Points: 8) to fight alongside you for the rest of the game."
+139,Spellcaster,16-18,METEOR SHOWER CASTER,METEORS,5,6,2,,multi,3,,0,,Deals 4 damage to three different enemy units or buildings immediately.
+140,Spellcaster,16-18,BANISHMENT CASTER,BANISHER,6,6,1,,slay,1,,0,,Removes an enemy unit from the battlefield permanently. The opponent cannot redeploy the unit for the remainder of the game.
+141,Spellcaster,16-18,ENSNARING VINES CASTER,VINES,5,6,3,,stun,2,,0,,"Immobilizes an enemy unit, preventing it from attacking or moving this round."
+142,Spellcaster,16-18,VOLCANIC ERUPTION CASTER,VOLCANO,6,6,1,,all,3,,0,,"Causes massive damage, dealing 5 damage to all units and buildings in a targeted area."
+143,Spellcaster,16-18,DIVINE PROTECTION CASTER,PROTECTOR,5,6,2,,shieldall,3,,0,,"Shields a unit from all damage for this turn. If the unit is a hero, they also gain +1 HP permanently."
+144,Spellcaster,16-18,RIFT IN TIME CASTER,RIFT,6,6,2,,stun,2,,0,,"Temporarily removes a unit from play this round, returning it at the end of the opponent's next turn."
+145,Spellcaster,16-18,PILLAR OF FIRE CASTER,PYRE,5,6,2,,dmg,5,,0,,"Engulfs a unit or building in flames, dealing 5 damage immediately."
+146,Spellcaster,16-18,OCEAN'S FURY CASTER,OCEAN,6,6,2,,multi,4,,0,,"Summons a tidal wave that devastates units and structures, dealing 5 damage to units and buildings in the target area."
+147,Spellcaster,19-20,METEOR SHOWER CASTER,STARFALL,7,6,2,,multi,4,,0,,"Causes widespread destruction, dealing 4 damage to up to three enemy units and buildings."
+148,Spellcaster,19-20,DIVINE INTERVENTION CASTER,INTERCEDE,8,6,1,,revive,0,,0,,"Completely changes the course of the game by reviving one fallen unit or altering the battlefield to your advantage (e.g., removing all traps or obstacles)."
+149,Spellcaster,19-20,APOCALYPSE CASTER,DOOM,7,6,2,,all,3,,0,,"Causes catastrophic damage to all enemies, dealing 3 damage to each unit and reshaping the battlefield."
+150,Spellcaster,19-20,CELESTIAL WRATH CASTER,WRATH,8,6,1,,dmg,7,,0,,"Calls down a massive celestial force, dealing 7 damage to a single enemy unit or building."
+151,Spellcaster,19-20,REALITY WARP CASTER,WARP,8,6,1,,stunall,1,,0,,"Alters the fundamental rules of the game for this round, forcing all units to reroll their actions."
+152,Spellcaster,19-20,ETERNAL NIGHT CASTER,NIGHT,8,6,1,,weakall,2,,0,,"Plunges the battlefield into darkness, permanently reducing enemy accuracy by 3."
+153,Spellcaster,19-20,JUDGMENT DAY CASTER,JUDGMENT,7,6,1,,cull,4,,0,,"Deals final, unavoidable damage to all enemy units, killing any unit with less than 5 HP instantly."
+154,Spellcaster,19-20,SUMMON DRAGON CASTER,DRAKECALL,8,6,1,,summon,6,,0,,"Summons a powerful dragon (Strength: 8, Hit Points: 10) to wreak havoc on the battlefield permanently."
+155,Spellcaster,19-20,TIME REWIND CASTER,REWIND,7,6,1,,revive,0,healall,2,,"Reverses the last turn, undoing all actions taken by both players."
+156,Spellcaster,19-20,INFINITE MIRROR CASTER,MIRROR,8,6,1,,shieldall,4,,0,,"Reflects all damage and spells back at the enemy for this round, causing them to suffer their own attacks."
+157,Building/Settlement,6-10,WATCHTOWER,LOOKOUT,2,5,0,W,,0,,0,,"Automatically rains arrows on one enemy unit per turn, causing 1-2 damage. Functions independently of the player's moves. The GPT selects the target and resolves the damage, with a slight chance of missing."
+158,Building/Settlement,6-10,SMALL VILLAGE,VILLAGE,3,6,0,M,,0,,0,,"Generates a strategic point each turn. Can also provide temporary shelter to a damaged unit, restoring 2 HP over two turns."
+159,Building/Settlement,6-10,DESERT OASIS,OASIS,3,5,0,M,,0,,0,,Provides healing (restores 3 HP) and generates a strategic point each turn. Units stationed here gain immunity to fire-based attacks.
+160,Building/Settlement,6-10,GREEK TEMPLE,TEMPLE,4,6,0,L,,0,,0,GREEK,"Provides minor boosts to nearby units, increasing their strength by 1. Once per game, can call down a minor divine favor to shield all units in its vicinity for one turn."
+161,Building/Settlement,6-10,ATHENIAN ACADEMY,ACADEMY,3,6,0,,lore,1,draw,1,GREEK,"Increases knowledge, boosting spell and strategic effectiveness (all spellcasters gain +1 strength when deployed). Can study enemy units, reducing their effectiveness by 1 for one turn."
+162,Building/Settlement,6-10,SPARTAN BARRACKS,BARRACKS,3,6,0,,hp,2,,0,GREEK,"Trains powerful military units. Deployed units gain a 2 HP boost when trained here. Additionally, the barracks can produce one extra unit per game."
+163,Building/Settlement,6-10,PERGAMON LIBRARY,PERGAMON,4,6,0,,lore,1,draw,1,GREEK,"Grants knowledge and minor spell bonuses (+1 to spellcaster rolls when within range). Can uncover enemy plans, allowing you to draw an additional card once per game."
+164,Building/Settlement,11-15,FORTIFIED WATCHTOWER,TOWER,5,8,0,W,,0,,0,,"Automatically rains arrows on one enemy unit per turn with increased accuracy (causing 2-3 damage). Functions independently of the player's moves. The GPT selects the target and resolves the damage, with a slight chance of missing. Provides +1 defense to nearby units against ranged attacks."
+165,Building/Settlement,11-15,FORTIFIED OUTPOST,OUTPOST,4,8,0,G,hp,2,,0,,Increases defense in its vicinity (+2 HP to nearby units).
+166,Building/Settlement,11-15,MARKET PLACE,MARKET,5,7,0,,draw,2,,0,,Allows trade for additional strategic points or cards (draw 1 extra card per turn if 2 strategic points are traded). Can also produce an emergency supply of 1 strategic point once per game.
+167,Building/Settlement,11-15,INDIAN TEMPLE,SHRINE,5,8,0,,shieldall,2,,0,INDIAN,"Increases spiritual power and offers protection (units gain immunity to curse effects). Once per game, can perform a ritual to heal all nearby units by 2 HP."
+168,Building/Settlement,11-15,GREEK AMPHITHEATER,THEATER,4,7,0,,weakall,1,,0,GREEK,"Increases morale of nearby units (+2 to attack rolls for one turn). Can also demoralize enemy units within range, reducing their effectiveness by 1 for one turn."
+169,Building/Settlement,11-15,DAMASCUS STEEL FORGE,FORGE,5,7,0,,str,1,,0,LEVANT,"Produces superior weapons for military units (increases strength by 2 for one turn when units are equipped). Can forge a special weapon, granting one unit a permanent +1 strength."
+170,Building/Settlement,11-15,BABYLONIAN ZIGGURAT,ZIGGURAT,4,7,0,,summon,4,,0,MESOPOTAMIA,"Increases the spiritual power and resilience of units (+1 HP to all nearby units). Can also be used to summon a minor deity, granting one unit temporary invincibility for one turn."
+171,Building/Settlement,11-15,SPARTAN AGOGE,AGOGE,5,7,0,L,,0,,0,GREEK,"Trains elite soldiers, enhancing unit strength (+1 strength permanently for units trained here). Can train a hero to resist critical hits once per game."
+172,Building/Settlement,11-15,JERUSALEM TEMPLE,JERUSALEM,5,8,0,G,summon,4,,0,LEVANT,"Provides divine protection and boosts morale (+2 to defense for one turn). Can summon a divine guardian once per game, protecting a unit from the next attack."
+173,Building/Settlement,11-15,ANTIOCH CITADEL,ANTIOCH,5,8,0,G,shieldall,2,,0,GREEK,"Strong defensive position, increasing unit effectiveness in battle (+1 to all rolls for units stationed here). Can also store strategic points, preventing them from being stolen or destroyed."
+174,Building/Settlement,16-18,INDIAN ARCHER'S FORT,FORT,7,9,0,W,,0,,0,INDIAN,"Automatically attacks multiple enemy units per turn with arrows (2-4 damage per unit, up to 3 units). Functions independently of the player's moves. The GPT selects the targets and resolves the damage, with a slight chance of missing. Provides cover, reducing incoming damage to stationed units by 1."
+175,Building/Settlement,16-18,CITY WALL,WALL,6,9,0,GA,,0,,0,,"Provides strong defense and slows enemy advancement (reduces enemy movement speed by half within range). Once per game, can repel an enemy attack, removing the unit from the battlefield until it is redeployed."
+176,Building/Settlement,16-18,GRAND TEMPLE,SANCTUARY,7,8,0,,str,1,healall,2,,"Grants favor from deities, providing a boost to units (+2 strength for one turn). Can also perform a major ritual to restore all nearby units to full health once per game."
+177,Building/Settlement,16-18,SASSANIAN FORTRESS,FORTRESS,6,9,0,GW,,0,,0,PERSIAN,"Strong defensive capabilities with strategic point generation (gain 1 strategic point per turn). Can also launch a counterattack, dealing 2 damage to any attacking units once per game."
+178,Building/Settlement,16-18,GREEK ACADEMY,ACADEMY,6,9,0,,lore,1,draw,1,GREEK,"Grants knowledge, enhancing unit abilities (+2 to strategic rolls for one turn). Can also develop a new technology, granting a permanent +1 to spellcaster rolls."
+179,Building/Settlement,16-18,PALMYRA TRADE CENTER,PALMYRA,7,9,0,,draw,2,hp,1,LEVANT,"Provides significant trade bonuses and strategic points (gain 2 strategic points per turn). Once per game, can initiate a trade route, drawing 2 extra cards."
+180,Building/Settlement,16-18,DELPHI ORACLE,DELPHI,6,9,0,,skip,0,,0,GREEK,"Offers prophetic insights, increasing strategic options. Once per game, can predict an opponent’s move and negate it."
+181,Building/Settlement,16-18,PERGAMON ALTAR,ALTAR,7,8,0,L,str,1,,0,GREEK,Enhances religious power and morale of troops (+1 strength to all nearby units permanently). Can also perform a sacrifice to instantly destroy one weakened enemy unit.
+182,Building/Settlement,16-18,SUSA ROYAL PALACE,SUSA,7,9,0,,extra,0,,0,PERSIAN,"Central hub for political power and strategic point distribution (gain 1 additional strategic point per turn). Can also command a diplomatic mission, converting one enemy unit to your side once per game."
+183,Building/Settlement,16-18,BYZANTIUM FORTRESS,BYZANTIUM,7,8,0,GA,shieldall,3,,0,ROMAN,"Nearly impregnable, providing extensive defensive bonuses (+3 defense for all stationed units). Can also launch a last stand, doubling the strength of all units inside for one turn."
+184,Building/Settlement,19-20,MISSILE CITADEL,CITADEL,9,10,0,WA,,0,,0,,"Launches devastating missile attacks against multiple enemy units each turn (3-5 damage per unit, up to 4 units). Functions independently of the player's moves. The GPT selects the targets and resolves the damage, with a slight chance of missing. Once per game, can fire a massive volley, dealing 6 damage to all enemy units in range."
+185,Building/Settlement,19-20,ACROPOLIS,ACROPOLIS,8,10,0,LG,,0,,0,GREEK,"Central stronghold with significant strategic advantages (+2 to all rolls for units stationed here). Once per game, can inspire all friendly units, granting +2 strength for two turns."
+186,Building/Settlement,19-20,GREAT LIBRARY OF ALEXANDRIA,LIBRARY,9,9,0,,lore,2,draw,1,EGYPTIAN,"Grants knowledge of advanced strategies and spells (gain +2 to all spellcaster rolls). Can also discover a lost tome, providing a permanent +1 strength to all spellcasters."
+187,Building/Settlement,19-20,HANGING GARDENS OF BABYLON,GARDENS,9,10,0,M,healall,3,,0,MESOPOTAMIA,"Provides substantial morale boosts (grants 2 additional cards per turn and +2 morale to all units). Once per game, can rejuvenate the battlefield, restoring 3 HP to all friendly units."
+188,Building/Settlement,19-20,INDIAN MAHARAJA'S PALACE,PALACE,8,10,0,,skip,0,,0,INDIAN,Provides political influence and strategic control (gain an additional turn once per game). Can also decree an edict that weakens all enemy units by 1 strength for two turns.
+189,Building/Settlement,19-20,GREEK ORACLE,ORACLE,10,12,0,,stunall,1,draw,1,GREEK,"Offers prophetic insights and strategic advantages. Once per game, can change the course of battle by reshuffling both players' hands."
+190,Building/Settlement,19-20,TOWER OF BABEL,BABEL,9,10,0,,weakall,2,,0,MESOPOTAMIA,Increases communication and strategic planning across the battlefield (+3 to all strategic rolls). Can also issue a command that forces all enemy units to miss their next turn.
+191,Building/Settlement,19-20,TEMPLE OF ARTEMIS AT EPHESUS,EPHESUS,9,11,0,,str,2,hp,2,GREEK,"Provides divine blessings to all units (+2 strength and +2 HP to all units within range). Once per game, can call down Artemis's wrath, dealing 5 damage to an enemy unit."
+192,Building/Settlement,19-20,MOHENJO-DARO CITADEL,MOHENJO,8,10,0,GAM,,0,,0,INDIAN,Increases urban planning and defensive capabilities (+2 defense and reduces incoming damage by 50% for two turns).
+193,Building/Settlement,19-20,GREAT LIGHTHOUSE OF ALEXANDRIA,PHAROS,10,12,0,W,summon,5,,0,EGYPTIAN,"Provides vision across the battlefield. Once per game, can signal a fleet, summoning a powerful naval unit to your side."
+194,Deity's Favor,6-10,FAVOR OF HERMES,HERMES,0,0,2,,extra,0,,0,,"Increases the movement speed of all friendly units this round, allowing them to act twice."
+195,Deity's Favor,6-10,FAVOR OF HESTIA,HESTIA,0,0,2,,hp,1,draw,1,,"Provides a minor resource bonus of 2 resources immediately. Additionally, all friendly units gain +1 HP."
+196,Deity's Favor,6-10,FAVOR OF ANUBIS,ANUBIS,0,0,2,,shieldall,1,,0,,Provides protection against curses and negative effects for one round. Friendly units are also immune to fear effects.
+197,Deity's Favor,6-10,FAVOR OF VISHNU,VISHNU,0,0,2,,healall,3,,0,,"Heals 3 HP for all friendly units. If a unit is at full health, it gains +1 HP as a buffer."
+198,Deity's Favor,6-10,FAVOR OF ATHENA,ATHENA,0,0,2,,hp,2,,0,,"Grants tactical insight, boosting all friendly units' defense by +2 for this round."
+199,Deity's Favor,6-10,FAVOR OF EOS,EOS,0,0,2,,weakall,1,,0,,"Provides vision and clarity at dawn, increasing the accuracy of all ranged units by +2 this round."
+200,Deity's Favor,6-10,FAVOR OF DEMETER,DEMETER,0,0,1,,draw,2,,0,,Increases harvest and resource production by 3 resources immediately. All friendly units gain +1 strength for the remainder of the game.
+201,Deity's Favor,6-10,FAVOR OF SELENE,SELENE,0,0,2,,healall,2,,0,,"Enhances abilities at night, granting stealth to all friendly units, making them untargetable for one round."
+202,Deity's Favor,6-10,FAVOR OF SOBEK,SOBEK,0,0,2,,dmg,3,,0,,Enhances naval units and water-related actions. All naval units gain +2 strength and +2 HP.
+203,Deity's Favor,6-10,FAVOR OF GANESHA,GANESHA,0,0,2,,draw,1,extra,0,,"Removes obstacles from your path, clearing traps and hazards from the battlefield. Also grants +1 strategic point for this round."
+204,Deity's Favor,11-15,FAVOR OF ATHENA,ATHENA,0,0,1,,draw,2,hp,1,,"Grants strategic insights, allowing a player to draw 2 additional cards. Friendly units gain +2 defense for the next round."
+205,Deity's Favor,11-15,FAVOR OF APOLLO,APOLLO,0,0,2,,dmg,4,,0,,"Enhances accuracy and effectiveness of all attacks this round, adding +2 to attack rolls."
+206,Deity's Favor,11-15,FAVOR OF RA,RA,0,0,1,,weakall,2,,0,,"Illuminates the battlefield, blinding enemy units and reducing their accuracy by 2 this round. Also grants vision over the entire battlefield."
+207,Deity's Favor,11-15,FAVOR OF DURGA,DURGA,0,0,1,,str,1,extra,0,,Increases the strength of all combat units by +2 for this round. Durga's blessing also allows a reroll of any failed attack.
+208,Deity's Favor,11-15,FAVOR OF ARTEMIS,ARTEMIS,0,0,2,,multi,2,,0,,"Increases the range and effectiveness of all archers, giving them +2 strength and +1 range for this round."
+209,Deity's Favor,11-15,FAVOR OF ARES,ARES,0,0,1,,str,1,extra,0,,"Increases the combat effectiveness of all units, giving them +2 strength and the ability to perform an additional attack this round."
+210,Deity's Favor,11-15,FAVOR OF HORUS,HORUS,0,0,2,,shieldall,2,healall,1,,"Enhances vision and protection over the battlefield, reducing all incoming damage to friendly units by 2 for this round."
+211,Deity's Favor,11-15,FAVOR OF HEPHAESTUS,HEPHAEST,0,0,1,,str,2,,0,,"Improves weaponry and armor of your units, granting +2 strength permanently. Can also repair one damaged building or unit by 3 HP."
+212,Deity's Favor,11-15,FAVOR OF POSEIDON,POSEIDON,0,0,1,,all,2,,0,,"Enhances naval strength and control over the seas, granting all naval units +2 strength and the ability to attack twice in their next attack."
+213,Deity's Favor,11-15,FAVOR OF HECATE,HECATE,0,0,1,,all,1,weakall,1,,"Grants power over dark magic and curses. All enemy units are cursed, losing 2 HP and their next action this round."
+214,Deity's Favor,16-18,FAVOR OF ZEUS,ZEUS,0,0,1,,dmg,5,str,1,,Calls down a lightning bolt to deal 5 damage to an enemy unit or building. All friendly units gain +1 strength for the next round.
+215,Deity's Favor,16-18,FAVOR OF ARTEMIS,ARTEMIS,0,0,1,,multi,3,,0,,"Increases range and accuracy of archers, granting them +2 strength and +1 range for the rest of the game."
+216,Deity's Favor,16-18,FAVOR OF MARDUK,MARDUK,0,0,1,,summon,2,,0,,"Enhances the power of spells and magic, allowing you to cast two spells this round. All spellcasters gain +2 strength permanently."
+217,Deity's Favor,16-18,FAVOR OF KALI,KALI,0,0,1,,str,2,extra,0,,"Grants a temporary boost to all combat abilities, adding +2 strength and allowing units to attack twice this round. If used, units lose 1 HP after the round ends."
+218,Deity's Favor,16-18,FAVOR OF POSEIDON,POSEIDON,0,0,1,,all,3,,0,,"Controls the seas to create powerful tidal waves, dealing 4 damage to all enemy naval units and coastal structures. Friendly naval units gain +2 strength permanently."
+219,Deity's Favor,16-18,FAVOR OF ODIN,ODIN,0,0,1,,str,2,hp,2,,"Provides immense strength and tactical advantage, granting all units +2 strength and +2 defense for the next two rounds."
+220,Deity's Favor,16-18,FAVOR OF OSIRIS,OSIRIS,0,0,1,,revive,0,hp,1,,"Grants life after death, rejuvenating one fallen unit with full HP. All friendly units gain +1 HP permanently."
+221,Deity's Favor,16-18,FAVOR OF SHIVA,SHIVA,0,0,1,,all,3,str,1,,"Provides destructive power and purification, dealing 4 damage to all enemy units and buildings. All friendly units are healed by 3 HP."
+222,Deity's Favor,16-18,FAVOR OF QUETZALCOATL,QUETZAL,0,0,1,,stunall,1,weakall,1,,"Controls the winds and brings forth storms, reducing enemy movement and attack by half for the next round. Friendly flying units gain +2 strength permanently."
+223,Deity's Favor,16-18,FAVOR OF MITHRAS,MITHRAS,0,0,1,,str,2,hp,3,,"Protects and strengthens soldiers in battle, giving all friendly units +3 strength and +3 HP permanently."
+224,Deity's Favor,19-20,FAVOR OF ZEUS AND HERA,ZEUS HERA,0,0,1,,str,3,hp,3,,"Provides a major advantage by granting powerful blessings, adding +3 strength, +3 HP, and a reroll to all friendly units this round."
+225,Deity's Favor,19-20,FAVOR OF ODIN,ODIN,0,0,1,,str,2,extra,0,,"Grants immense power and strategic advantages, allowing all friendly units to act twice and gain +3 strength for the rest of the game."
+226,Deity's Favor,19-20,FAVOR OF SHIVA,SHIVA,0,0,1,,slay,1,slay,1,,"Bestows powerful divine abilities, instantly destroying two enemy units or buildings. All friendly units are fully healed and gain +2 strength permanently."
+227,Deity's Favor,19-20,FAVOR OF OSIRIS,OSIRIS,0,0,1,,revive,0,revive,0,,"Grants life after death and enhances all aspects of gameplay, reviving up to two fallen units and granting them +3 HP permanently."
+228,Deity's Favor,19-20,FAVOR OF BRAHMA,BRAHMA,0,0,1,,draw,3,,0,,"Provides profound wisdom and game-changing strategic insights, allowing you to see your opponent’s hand and redraw your own."
+229,Deity's Favor,19-20,FAVOR OF ANU,ANU,0,0,1,,shieldall,3,healall,3,,"Provides protection and strategic foresight, making all friendly units immune to attacks and effects for one round. Also grants +3 resources."
+230,Deity's Favor,19-20,FAVOR OF AMATERASU,AMATERASU,0,0,1,,str,2,weakall,2,,"Illuminates the battlefield, increasing all friendly units' accuracy by +3 for the rest of the game. Enemy units suffer -2 accuracy permanently."
+231,Deity's Favor,19-20,FAVOR OF YAHWEH,YAHWEH,0,0,1,,slayhero,0,skip,0,,"Commands overwhelming power and divine intervention, instantly destroying one enemy hero and forcing the opponent to skip their next turn."
+232,Deity's Favor,19-20,FAVOR OF ZOROASTER,ZOROASTR,0,0,1,,all,3,healall,2,,"Purifies the battlefield, removing all negative effects from friendly units and dealing 4 damage to all cursed or debuffed enemy units."
+233,Deity's Favor,19-20,FAVOR OF ENLIL,ENLIL,0,0,1,,all,3,stunall,1,,"Controls the winds and storms, preventing all enemy units from acting this round and causing 3 damage to each unit."

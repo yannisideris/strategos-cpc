@@ -1,0 +1,16 @@
+# compiler: z88dk is used from tools/z88dk, or else from the Kastro CPC project next door (see tools/build.py)
+tools/z88dk/
+# build outputs (the playable files are copied to docs/)
+build/
+shots/
+src/assets.c
+src/assets.h
+src/cards.c
+src/names.c
+src/cards.h
+__pycache__/
+*.o
+.claude/
+# working notes, mock-ups and the first prototype stay on this computer
+design/
+source/
