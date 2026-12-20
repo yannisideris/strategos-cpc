@@ -1174,7 +1174,7 @@ static void game_over(u8 why) {
   if (!watch) {                         /* a battle only watched is not on your record */
     l_add(1, "BATTLES WON "); l_num(1, stats[0] > 99 ? 99 : (u8)stats[0]);
     l_add(1, ", LOST "); l_num(1, stats[1] > 99 ? 99 : (u8)stats[1]);
-  }
+  } else l_add(1, "SPACE TO RETURN");
   over = res + 1;
   cur_die[0] = cur_die[1] = 0; cur_dk[0] = cur_dk[1] = 0;     /* the dice leave the table */
   l_push(res == 1 ? PEN_FOE : PEN_YOU);
