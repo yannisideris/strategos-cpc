@@ -319,6 +319,9 @@ static void big_text(u8 x, u8 y, const char *s, u8 pen) {   /* letters at twice 
     x += 8; s++;
   }
 }
+void title_menu(void) {
+  text(X(108), 172, "PLAY", watch ? PEN_FOE : PEN_TXT); text(X(172), 172, "WATCH", watch ? PEN_TXT : PEN_FOE);
+}
 void title_draw(void) {
   u8 x;
   make_lut();
@@ -326,7 +329,7 @@ void title_draw(void) {
   for (x = X(16); x < X(304); x += 4) { bmp(x, 52, meander_gfx, 1, 6, PEN_FOE); bmp(x, 104, meander_gfx, 1, 6, PEN_FOE); }
   big_text(X(88), 70, "STRATEGOS", PEN_YOU);
   text(X(28), 124, "A DUEL OF HEROES, BEASTS AND GODS", PEN_TXT);
-  text(X(104), 172, "SPACE TO BEGIN", PEN_FOE);
+  title_menu();
 }
 
 static void blank_field(void) {        /* what never changes: a meander before each front line */

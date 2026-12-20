@@ -3,7 +3,7 @@
 
 View view;
 u8 back, sound_on = 1, quit;
-u8 autoplay, waitkey;
+u8 watch, autoplay, waitkey;
 u16 stats[4];
 u16 rs = 0xACE1;
 u8 kcur[10], khit[10];
@@ -102,6 +102,12 @@ void main(void) {
         wait_vs();
         read_keys();
         stir();
+        {
+          u8 w = watch;
+          if (kedge(1, 1) || kedge(9, 4) || kedge(4, 4)) w = 0;      /* left: PLAY, right: WATCH */
+          if (kedge(0, 2) || kedge(9, 8) || kedge(3, 8)) w = 1;
+          if (w != watch) { watch = w; title_menu(); sfx(SF_MOVE); }
+        }
         if (kedge(5, 128) || kedge(9, 32) || kedge(9, 16) || kedge(2, 4)) break;
       }
     }

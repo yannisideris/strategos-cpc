@@ -1085,7 +1085,7 @@ static void do_action(void) {
     }
     deploy(act_src);
     if (CARD_GROUP(c) == G_MAGE) { finish(); return; }     /* casters keep their spells for later */
-    if (card_target_eff(c) && who == YOU && !autoplay && any_legal(card_target_eff(c), who)) {
+    if (card_target_eff(c) && who == YOU && !autoplay && !watch && any_legal(card_target_eff(c), who)) {
       tg_mode = TG_EFFECT; tg_eff = card_target_eff(c);
       phase = P_TARGET; aim();
       return;
@@ -1167,12 +1167,14 @@ static void game_over(u8 why) {
     } else res = y > f ? 0 : 1;
   }
   if (why == 3) limit_hits++;
-  stats[res < 2 && autoplay == 1 ? res ^ starter : res]++;     /* the harness counts wins of whoever moved first */
-  stats[3] += round_no;
+  if (!watch) stats[res < 2 && autoplay == 1 ? res ^ starter : res]++;     /* the harness counts wins of whoever moved first */
+  if (!watch) stats[3] += round_no;
   l_clear();
   l_add(0, res == 0 ? "THE LAST ENEMY HERO HAS FALLEN." : res == 1 ? "YOUR LAST HERO HAS FALLEN." : "NO HERO IS LEFT STANDING.");
-  l_add(1, "BATTLES WON "); l_num(1, stats[0] > 99 ? 99 : (u8)stats[0]);
-  l_add(1, ", LOST "); l_num(1, stats[1] > 99 ? 99 : (u8)stats[1]);
+  if (!watch) {                         /* a battle only watched is not on your record */
+    l_add(1, "BATTLES WON "); l_num(1, stats[0] > 99 ? 99 : (u8)stats[0]);
+    l_add(1, ", LOST "); l_num(1, stats[1] > 99 ? 99 : (u8)stats[1]);
+  }
   over = res + 1;
   cur_die[0] = cur_die[1] = 0; cur_dk[0] = cur_dk[1] = 0;     /* the dice leave the table */
   l_push(res == 1 ? PEN_FOE : PEN_YOU);
@@ -1420,7 +1422,7 @@ static void show(void) {
   }
   /* rings: the cursor on the field, the one acting and its target */
   if (phase == P_CHOOSE || phase == P_TARGET) {
-    if (!autoplay && who == YOU) { u8 it = item(cur_r, cur_c); if (it < 12) view.slot[VI[it]].flags |= VF_MARK; }
+    if (!autoplay && !watch && who == YOU) { u8 it = item(cur_r, cur_c); if (it < 12) view.slot[VI[it]].flags |= VF_MARK; }
     if (phase == P_TARGET && (act_kind == A_ATTACK || act_kind == A_CAST || tg_mode == TG_EFFECT) && act_src < 12) view.slot[VI[act_src]].flags |= VF_MARK;
   }
   if (phase == P_ROLL) {
@@ -1448,7 +1450,7 @@ static void show(void) {
       else if (deal_t < t + 6) { c->flags = VF_BACK; c->str = 0; view.ehand[k] = NONE; }
     }
   }
-  view.sel = (phase == P_CHOOSE || (phase == P_TARGET && tg_mode == TG_ACT && (act_kind == A_FAVOR || act_kind == A_REINF || act_kind == A_DEPLOY))) && who == YOU && !autoplay
+  view.sel = (phase == P_CHOOSE || (phase == P_TARGET && tg_mode == TG_ACT && (act_kind == A_FAVOR || act_kind == A_REINF || act_kind == A_DEPLOY))) && who == YOU && !autoplay && !watch
              ? (phase == P_TARGET ? act_src : cur_r == 4 ? cur_c : NONE) : NONE;
   view.edeck = phase == P_DEAL ? 0 : deck_n[FOE];
   view.round = phase == P_DEAL ? 0xFF : phase == P_KEEP ? 0 : round_no > 99 ? 99 : round_no;
@@ -1484,7 +1486,7 @@ void logic_new_game(void) {
   mulled = 0; deal_t = 0; beat = 0;
   foe_mulled = poor_hand(FOE);
   if (foe_mulled) redeal(FOE);
-  if (autoplay && poor_hand(YOU)) redeal(YOU);
+  if ((autoplay || watch) && poor_hand(YOU)) { redeal(YOU); mulled = watch; }
   compact();
   phase = autoplay ? P_BEGIN : P_DEAL;
   show();
@@ -1511,6 +1513,7 @@ static u8 hold;
 void logic_frame(void) {
   waitkey = 0;
   if (kedge(7, 16)) sound_on ^= 1;
+  if (watch && k_back()) { quit = 1; return; }
   switch (phase) {
   case P_BEGIN:
     if (skip[who]) {
@@ -1524,8 +1527,8 @@ void logic_frame(void) {
     }
     turn_start();
     if (check_over()) break;
-    if (leaderless(who) && who == YOU && !autoplay && round_no > 1) say("NO HERO LEADS YOUR ARMY.", "BRING ONE TO THE FIELD THIS TURN.", PEN_YOU);
-    if (seeking(who) && who == YOU && !autoplay) say("NO HERO LEADS YOUR ARMY.", "DRAW TO FIND ONE.", PEN_YOU);
+    if (leaderless(who) && who == YOU && !autoplay && !watch && round_no > 1) say("NO HERO LEADS YOUR ARMY.", "BRING ONE TO THE FIELD THIS TURN.", PEN_YOU);
+    if (seeking(who) && who == YOU && !autoplay && !watch) say("NO HERO LEADS YOUR ARMY.", "DRAW TO FIND ONE.", PEN_YOU);
     after = P_CHOOSE; phase = P_SHOW;
     break;
   case P_SHOW:
@@ -1545,7 +1548,7 @@ void logic_frame(void) {
       nq_h = (nq_h + 1) & (NQ - 1); nq_n--;
       timer = autoplay ? 1 : 34 + (u8)strlen(view.line[0]) + (u8)strlen(view.line[1]);    /* long news stays longer */
       hold = view.dk[0] | view.dk[1] ? 34 : 12;       /* what the dice decided is always readable */
-      if (nq_pen[h] == PEN_FOE && !autoplay) { timer += 18; hold = 48; }      /* his moves come unasked: more time */
+      if ((nq_pen[h] == PEN_FOE || watch) && !autoplay) { timer += 18; hold = 48; }      /* his moves come unasked: more time */
       if (over && !nq_n && !autoplay) { view.big = over; view.dk[0] = view.dk[1] = 0; sfx(over == 2 ? SF_LOSE : SF_WIN); }
       beat = 0;
       break;
@@ -1560,7 +1563,7 @@ void logic_frame(void) {
         say(who == YOU ? "YOU HAVE NO MOVE." : "STRATEGOS HAS NO MOVE.", "TURN PASSED.", pen_of(who));
         finish(); break;
       }
-      if (who == FOE || autoplay) { ai_choose(); do_action(); break; }
+      if (who == FOE || autoplay || watch) { ai_choose(); do_action(); break; }
       if (leaderless(YOU)) {            /* start on a card that may be played */
         u8 k;
         for (k = 0; k < NHAND; k++) if (hand[k].card != NONE && CARD_GROUP(hand[k].card) == G_HERO) { cur_r = 4; cur_c = k; break; }
@@ -1623,7 +1626,8 @@ void logic_frame(void) {
   case P_DEAL:                          /* the hands are turned over one card at a time */
     deal_t++;
     if ((deal_t & 7) == 0 && deal_t <= 40) sfx(SF_PLACE);
-    if (deal_t == 50) {
+    if (deal_t == 90) { opening(); break; }       /* watching: a moment to see the hands, and no question */
+    if (deal_t == 50 && !watch) {
       phase = P_KEEP; cur_r = 4; cur_c = 0;
       set_line(0, "SPACE KEEPS IT", PEN_YOU); set_line(1, "ESC DRAWS A NEW HAND", PEN_TXT);
       if (mulled) opening();
@@ -1638,6 +1642,6 @@ void logic_frame(void) {
     break;
   }
   /* for the test harness: the game now waits on the player */
-  waitkey = phase == P_OVER || phase == P_KEEP || (!autoplay && who == YOU && (phase == P_CHOOSE || phase == P_TARGET));
+  waitkey = phase == P_OVER || phase == P_KEEP || (!autoplay && !watch && who == YOU && (phase == P_CHOOSE || phase == P_TARGET));
   show();
 }

@@ -51,6 +51,8 @@ What a card does is written at the bottom of the screen when you choose it.
 | Esc / second fire button | back, or a new hand at the start (it costs one card) |
 | S | sound on or off |
 
+**WATCH** on the title screen lets the computer play both sides. Esc goes back to the title.
+
 ## How it is made
 
 - **Screen:** Mode 1 (320×200, 4 colours: black, orange, white, lime), double-buffered.

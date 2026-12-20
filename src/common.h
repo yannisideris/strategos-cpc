@@ -76,6 +76,7 @@ extern void blit(void);
 /* ---- shared (shared.c) ---- */
 extern View view;
 extern u8 back, sound_on, quit;
+extern u8 watch;                  /* chosen on the title: the computer plays your side too, at the usual pace */
 extern u8 autoplay, waitkey;      /* test harness: both sides played by the computer; logic waits for a key */
 extern u16 stats[4];              /* test harness: your wins, their wins, draws, rounds played */
 extern u16 rs;
@@ -93,6 +94,7 @@ extern void render(void);
 extern void render_reset(void);
 extern void clear_screens(void);
 extern void title_draw(void);
+extern void title_menu(void);
 
 enum { SF_NONE, SF_MOVE, SF_PLACE, SF_HIT, SF_NOPE, SF_DIE, SF_WIN, SF_LOSE = SF_WIN + 4 };
 
